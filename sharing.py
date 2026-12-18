@@ -28,13 +28,13 @@ def mark(primes, index):
     return (2 * (len(primes) // 3) + index) * prod(primes[3:])
 
 
-def advance(pos, index, word, length):
+def advance(pos, index, word, length, step=None):
     if word >> index & 1:
-        return (pos + pow(index + 2, -1, length)) % length
+        return (pos + (step or pow(index + 2, -1, length))) % length
     return pos
 
 
-def edge(primes, label, row):
+def edge(primes, label, row, strong=False):
     """Use labels 0,...,d-1 from the padded construction. Zero-based row."""
     t = len(primes) // 3
     assert 0 <= row < prod(primes) and 0 <= label < 2**t
@@ -48,12 +48,12 @@ def edge(primes, label, row):
     s = prod(child)
     cell, inner = divmod(within, s)
     # The designated part of the child becomes B.
-    b, a, c = edge(child, h, inner)
+    b, a, c = edge(child, h, inner, strong)
 
     bc = cell
     for i in range(t):
         if b == mark(child, i):
-            bc = advance(cell, i, word, p * q)
+            bc = advance(cell, i, word, p * q, 1 if strong else None)
             break
     B = ((y - family) % primes[0]) * m + bc * s + b
 
@@ -62,7 +62,7 @@ def edge(primes, label, row):
     A = y * m + cell * s + a
     i = cell - family * t
     if a == 0 and 0 <= i < t:
-        dest = advance(y, i, word, primes[0])
+        dest = advance(y, i, word, primes[0], 2 if strong else None)
         target, _, _ = split(primes, dest)
         A = dest * m + cell * prod(target)
     return A, B, C

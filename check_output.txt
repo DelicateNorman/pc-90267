@@ -38,3 +38,13 @@ sharing_audit.py
 cut.py
 6545 per part: 19635 nonzero, distinct cycle signatures
 missing modulus: mixed perfect matching verified
+
+All-sizes construction (Python 3.12.3, assertions enabled)
+eventual_audit.py
+2 primes: 3 residues; largest gap 7
+3 primes: 15 residues; largest gap 139
+4 primes: 385 residues; largest gap 12459
+5 primes: 215441 residues; largest gap 25234195
+unequal leaves: 12870 subsets checked; one-bit control rejected
+7700 per part: 23100 cut signatures and all 46200 inverse paths checked
+19615 requested paths; 3149 crossings between different sizes

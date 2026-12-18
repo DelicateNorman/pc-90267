@@ -17,3 +17,9 @@
 {"minute_utc":"2026-12-18T03:18Z","check":"Remove a modulus","excerpt":"missing modulus: mixed perfect matching verified"}
 {"minute_utc":"2026-12-18T03:19Z","check":"Direct walks through cyclic orders","excerpt":"284974 interval checks; short cycle of length 7 rejected"}
 {"minute_utc":"2026-12-18T03:19Z","check":"Recursive boundary checks","excerpt":"9154 inverse checks through 1025 labels"}
+{"minute_utc":"2026-12-18T03:23Z","check":"Inspect the uniform layers and their size divisors","excerpt":"The layer is robust. Each edge has $A,C$ in one cell."}
+{"minute_utc":"2026-12-18T03:25Z","check":"Check where the old proof used parity","excerpt":"If $|S|$ is odd, then $|S|=1$ and $u,v$ cannot be consecutive in the natural order."}
+{"minute_utc":"2026-12-18T03:27Z","check":"First five-prime budget calculation","excerpt":"(17, 19, 23, 29, 31) 6678671 25234195"}
+{"minute_utc":"2026-12-18T03:30Z","check":"Independent residue distances","excerpt":"5 primes: 215441 residues; largest gap 25234195"}
+{"minute_utc":"2026-12-18T03:31Z","check":"Unequal blocks tested directly","excerpt":"7700 per part: 23100 cut signatures and all 46200 inverse paths checked"}
+{"minute_utc":"2026-12-18T03:31Z","check":"Check crossings","excerpt":"19615 requested paths; 3149 crossings between different sizes"}

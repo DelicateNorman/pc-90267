@@ -12,6 +12,11 @@ if "--double" in sys.argv:
 if "--sharing" in sys.argv:
     files = "sharing short stack defects many families lone budget".split()
     output = "sharing.pdf"
+if "--eventual" in sys.argv:
+    files = (
+        "eventual strong strong-layers strong-families strong-lone all-sizes method-limit"
+    ).split()
+    output = "eventual.pdf"
 src = [Path(f + ".md").read_text() for f in files]
 run(
     [

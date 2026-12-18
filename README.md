@@ -1,14 +1,39 @@
 # Unbounded GHZ dimension with rejection of one count reassignment
 
+[PC-90267](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Seven-page proof](eventual.pdf) · [Generator](eventual.py) · [Independent checks](eventual-checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
+
+**Proposed affirmative answer, at every sufficiently large size.** For each $d\ge2$ and every integer $N>F(d)$ we construct $d$ edge-disjoint perfect matchings of triples on three parts with $N$ paths each. Every other selection of $N$ sources leaves at least two paths empty. One count reassignment cannot turn it into an accepted event.
+
+Put $k=\lceil\log_2 d\rceil$ and $s=3k+2$. For the first $s$ primes $p_i$ exceeding $12k+2$, set $M=\prod_i p_i$. A sufficient threshold is
+$$
+ F(d)=(s-1)M-\sum_{i=1}^s M/p_i,\qquad \log F(d)=3k\log k+O(k\log\log k).
+$$
+The starting size is not optimized. The lower bound on page 7 applies only to the specified class of doubling methods. The proof does not decide whether polynomial size is possible in general.
+
+1. [Statement and attribution](eventual.md), [single-cycle synchronization](strong.md) and [strong ports](strong-layers.md).
+2. [Two families](strong-families.md), [minority edge](strong-lone.md), [all sufficiently large sizes](all-sizes.md), [growth and a method limitation](method-limit.md).
+
+Use Python 3.12.3, assertions enabled, standard library only. The generator prints the first guaranteed size. The second example also computes the last row of label 1 at that size, without enumerating the whole system.
+
+~~~sh
+python3 -B eventual.py 2
+python3 -B eventual.py 2 25234196 1 25234195
+python3 -B eventual_audit.py
+~~~
+
+To build the main PDF use **python3 -B render.py --eventual** with the TeX tools below.
+
+## Earlier shared-factor proof (single size for each dimension)
+
 [PC-90267 proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Self-contained eight-page proof](sharing.pdf) · [Independent checks](sharing-checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
 
-**Proposed affirmative answer.** Given any number of labels $d$, put $k=\lceil\log_2 d\rceil$. We construct $d$ edge-disjoint perfect matchings of triplets on three parts, each with $N$ paths, where
+**Previous existence estimate.** Given any number of labels $d$, put $k=\lceil\log_2 d\rceil$. We construct $d$ edge-disjoint perfect matchings of triplets on three parts, each with $N$ paths, where
 $$
  N\le\big(2(k+3)^3\big)^{6k+2}.
 $$
 Every other selection of $N$ sources leaves at least two paths empty. A single count reassignment cannot turn it into an accepted event. The size is an existence bound for each label count, not a claim for all path counts or a practical optical resource estimate.
 
-The main proof uses many types of layers. Each supplies one divisibility test. A long run of correct layers must include every test, even with one hole and one double. The only possible mixed cases have a single edge from one family. Different sets of moving positions let us exclude these cases too.
+The earlier proof uses many types of layers. Each supplies one divisibility test. A long run of correct layers must include every test, even with one hole and one double. The only possible mixed cases have a single edge from one family. Different sets of moving positions let us exclude these cases too.
 
 1. [Statement](sharing.md), [short cyclic orders](short.md), [synchronization](stack.md) and [one-error proof](defects.md).
 2. [Layer types](many.md), [two families](families.md), [single minority edge](lone.md), [ports and size bound](budget.md).
@@ -23,7 +48,7 @@ python3 -B cut.py
 
 ## Earlier constructions and their diagnostic examples
 
-The [ten-page proof](proof.pdf) and [three-page addendum](doubling.pdf) give weaker size bounds and use different parameters. Neither is needed to read the main proof above.
+The [ten-page proof](proof.pdf) and [three-page addendum](doubling.pdf) give weaker size bounds and use different parameters. Neither is needed to read the seven-page proof.
 
 The first construction adds one new matching. Two coprime divisibility tests exclude mixed selections apart from one new edge or one omitted new edge. In those two cases the cyclic orders of the synchronization ports matter.
 
