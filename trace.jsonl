@@ -1,0 +1,10 @@
+{"minute_utc":"2026-12-18T02:51Z","check":"Return to the pending triplet problem","excerpt":"Do robust networks exist for arbitrarily large $d$, allowing $m$ to grow?"}
+{"minute_utc":"2026-12-18T02:52Z","check":"Recheck Li and Liu","excerpt":"Theorem S4.3 (Cyclic lift with marked coordinates)."}
+{"minute_utc":"2026-12-18T02:54Z","check":"Old parity proof, review the local counts","excerpt":"The fourth bit is constant."}
+{"minute_utc":"2026-12-18T02:55Z","check":"GitHub assignment","excerpt":"Thank you for proposing this problem. It has been accepted as PC-90267 and will be listed in Physics Commons with proposer credit."}
+{"minute_utc":"2026-12-18T02:57Z","check":"Natural adjacency failure in too short a cycle","excerpt":"first failures 9 3 [(1, 4), (8, 4)]"}
+{"minute_utc":"2026-12-18T03:01Z","check":"First full two-label Boolean run","excerpt":"315 per part: no false acceptance (UNSAT)"}
+{"minute_utc":"2026-12-18T03:01Z","check":"Full 2025-size test timed out after satisfiable control","excerpt":"3 labels: control witness verified"}
+{"minute_utc":"2026-12-18T03:02Z","check":"Check the single-omission case instead","excerpt":"2025 per part, A and B exact, 2024 new edges: UNSAT"}
+{"minute_utc":"2026-12-18T03:02Z","check":"Independent cycle walks","excerpt":"238956 interval parity tests"}
+{"minute_utc":"2026-12-18T03:04Z","check":"General random access example at d=3","excerpt":"vertices per part: 6541380665835015"}

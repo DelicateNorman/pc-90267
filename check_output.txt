@@ -1,0 +1,19 @@
+Author checks only, not a platform verdict. Python 3.12.3, assertions enabled.
+Boolean checks with CaDiCaL 2.1.2, one thread. See checks.md for scope.
+
+audit.py
+two-shift leaves verified by enumeration
+238956 interval parity tests
+315 vertices per part: permutations, pairs, flow and residues OK
+315 per part: 8748 profiles tested, 216 survive: [('A', 0), ('A', 315), ('B', 0), ('B', 315), ('C', 0), ('C', 1), ('C', 314), ('C', 315)]
+2025 vertices per part: permutations, pairs, flow and residues OK
+2025 per part: 54918 profiles tested, 216 survive: [('A', 0), ('A', 2025), ('B', 0), ('B', 2025), ('C', 0), ('C', 1), ('C', 2024), ('C', 2025)]
+random access samples through eight labels
+controls: mixed perfect cover, single error, adjacent cycle failure
+occupancy.py 2
+2 labels: control witness verified
+315 per part: no false acceptance (UNSAT)
+occupancy.py 3
+3 labels: control witness verified
+2025 per part, A and B exact, 1 new edges: UNSAT
+2025 per part, A and B exact, 2024 new edges: UNSAT
