@@ -8,3 +8,6 @@
 {"minute_utc":"2026-12-18T03:02Z","check":"Check the single-omission case instead","excerpt":"2025 per part, A and B exact, 2024 new edges: UNSAT"}
 {"minute_utc":"2026-12-18T03:02Z","check":"Independent cycle walks","excerpt":"238956 interval parity tests"}
 {"minute_utc":"2026-12-18T03:04Z","check":"General random access example at d=3","excerpt":"vertices per part: 6541380665835015"}
+{"minute_utc":"2026-12-18T03:07Z","check":"Return to the single matching proof to ask about doubling","excerpt":"One selected new edge"}
+{"minute_utc":"2026-12-18T03:09Z","check":"Check second orientation by direct SAT","excerpt":"one edge from family 0 and A,B exact: UNSAT"}
+{"minute_utc":"2026-12-18T03:09Z","check":"Check edges independent of the recursive construction","excerpt":"18900 edges: permutations, pairs, charges and both untouched-cell maps OK"}

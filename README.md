@@ -1,15 +1,22 @@
 # Unbounded GHZ dimension with rejection of one count reassignment
 
-[PC-90267 proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Ten-page proof](proof.pdf) · [Check output](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
+[PC-90267 proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Ten-page proof](proof.pdf) · [Stronger size bound](doubling.pdf) · [Check output](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
 
-**Proposed affirmative answer.** Given any number of labels $d$, there are $N$ paths per group and $d$ disjoint perfect matchings of triplets. Every other selection of $N$ sources leaves at least two paths empty. One count reassignment cannot turn it into an accepted event. We give an existence bound $\log_2 N\le(2d+8)(2^{d+1}-3)$, not an efficient experimental design.
+**Proposed affirmative answer.** Given any number of labels $d$, there are $N$ paths per group and $d$ disjoint perfect matchings of triplets. Every other selection of $N$ sources leaves at least two paths empty. One count reassignment cannot turn it into an accepted event. The [three-page addendum](doubling.pdf) improves the existence bound to
+$$
+ \log_2 N\le (2\log_2 D+8)(4D-3),\qquad D=2^{\lceil\log_2 d\rceil}.
+$$
+Thus $N=d^{O(d)}$. We do not claim experimental efficiency or optimality.
 
-The proof is analytic. The central step adds one new matching. Two coprime divisibility tests exclude mixed selections apart from one new edge or one omitted new edge. In those two cases the cyclic orders of the synchronization ports matter.
+The first construction adds one new matching. Two coprime divisibility tests exclude mixed selections apart from one new edge or one omitted new edge. In those two cases the cyclic orders of the synchronization ports matter.
+
+The addendum doubles the number of labels instead. Two copies of the synchronized system use different sets of active ports. A minority edge that moves to a third layer would force a deficit in an untouched cell there. To read just the stronger argument, use pages 1–6 of the main proof, the run argument on page 7, the prime count on page 9 and the addendum.
 
 1. [Statement and model](statement.md), [cyclic orders](orders.md).
 2. [Synchronizing old labels](stack.md), [one-error proof](defects.md).
 3. [Two kinds of layer](layers.md), [new matching and counts](counts.md), [exceptional edges](exceptions.md).
 4. [Reusable ports and induction](induction.md), [size bound](size.md), [finite checks](checks.md).
+5. [Doubling the label set](double.md), [mixed selections](minority.md), [retaining ports and bounding size](doubling-bound.md).
 
 ## Reproduction
 
@@ -28,6 +35,14 @@ python3 -B occupancy.py 2 cadical
 python3 -B occupancy.py 3 cadical
 ~~~
 
-The two-label check is unrestricted; the three-label check tests the two surviving exceptional counts with the first two parts exact. These are finite diagnostics only. To regenerate the PDF use **python3 -B render.py** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
+The two-label check is unrestricted; the three-label check tests the two surviving exceptional counts with the first two parts exact. These are finite diagnostics only. For the stronger bound, [double.py](double.py) takes the number of labels and a zero-based row. [Double audit](double_audit.py) checks the two cell maps and counts for a four-label example with 4,725 vertices per part (two-label leaves 5 and 3, p=5, q=7 and L=9). [Branch checks](branch.py) test each possible minority family on the raw triples with A and B counts exact, plus satisfiable controls.
+
+~~~sh
+python3 -B double.py 5 100
+python3 -B double_audit.py
+python3 -B branch.py cadical
+~~~
+
+To regenerate the PDFs use **python3 -B render.py** and **python3 -B render.py --double** with Pandoc and pdfLaTeX including newtx, sourcesanspro, titlesec and fancyhdr.
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal contributions (50% each): supervision and computing resources. OpenAI Codex (gpt-6.3-astra xhigh) for research, derivation, code, checks and writing. Original text and data CC BY 4.0; original code Apache-2.0.

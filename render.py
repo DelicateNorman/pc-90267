@@ -1,9 +1,14 @@
 """Optional print version, run from this directory."""
 
+import sys
 from pathlib import Path
 from subprocess import run
 
 files = "statement orders stack defects layers counts exceptions induction size checks".split()
+output = "proof.pdf"
+if "--double" in sys.argv:
+    files = "double minority doubling-bound".split()
+    output = "doubling.pdf"
 src = [Path(f + ".md").read_text() for f in files]
 run(
     [
@@ -11,7 +16,7 @@ run(
         "-f",
         "markdown",
         "-o",
-        "proof.pdf",
+        output,
         "-H",
         "layout.tex",
         "-V",

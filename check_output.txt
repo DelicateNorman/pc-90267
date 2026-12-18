@@ -17,3 +17,14 @@ occupancy.py 3
 3 labels: control witness verified
 2025 per part, A and B exact, 1 new edges: UNSAT
 2025 per part, A and B exact, 2024 new edges: UNSAT
+
+Doubling addendum (same versions)
+double_audit.py
+18900 edges: permutations, pairs, charges and both untouched-cell maps OK
+128061 profiles including possible local overcount: [('A', 0), ('A', 4725), ('B', 0), ('B', 4725), ('C', 0), ('C', 1), ('C', 4724), ('C', 4725)]
+random access and size checks through 33 requested labels
+branch.py
+control witness verified
+one edge from family 1 and A,B exact: UNSAT
+control witness verified
+one edge from family 0 and A,B exact: UNSAT

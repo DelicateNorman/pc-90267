@@ -7,7 +7,7 @@ from pathlib import Path
 from build import example
 
 
-def formula(groups, count=None):
+def formula(groups, count=None, family_size=1):
     d = len(groups)
     m = len(groups[0])
     n = m * d
@@ -35,7 +35,8 @@ def formula(groups, count=None):
     rows = [holes, doubles]
     if count is not None:
         assert count in (1, m - 1)
-        control = list(range(m * (d - 1) + 1, m * d + 1))
+        assert 1 <= family_size < d and (count == 1 or family_size == 1)
+        control = list(range(m * (d - family_size) + 1, m * d + 1))
         if count != 1:
             control = [-x for x in control]
         clauses.append(control)
@@ -53,8 +54,8 @@ def formula(groups, count=None):
     return n, clauses
 
 
-def check(groups, solver, count=None):
-    n, clauses = formula(groups, count)
+def check(groups, solver, count=None, family_size=1):
+    n, clauses = formula(groups, count, family_size)
     with TemporaryDirectory() as tmp:
         src = Path(tmp) / "counts.cnf"
         with src.open("w") as out:
@@ -75,6 +76,9 @@ def check(groups, solver, count=None):
     assert len(chosen) == len(groups[0])
     assert sum(len(set(c)) for c in zip(*chosen)) >= 3 * len(chosen) - 1
     assert all(set(chosen) != set(group) for group in groups)
+    if count is not None:
+        assert len(set(chosen) & set(sum(groups[-family_size:], []))) == count
+        assert all(len(set(c)) == len(chosen) for c in list(zip(*chosen))[:2])
     return True
 
 
