@@ -28,3 +28,13 @@ control witness verified
 one edge from family 1 and A,B exact: UNSAT
 control witness verified
 one edge from family 0 and A,B exact: UNSAT
+
+Shared-factor construction (Python 3.12.3, checks described in sharing-checks.md)
+sharing_audit.py
+284974 interval checks; short cycle of length 7 rejected
+37 (7, 11, 13) 4119321 count profiles: [('A', 0), ('A', 37037), ('B', 0), ('B', 37037), ('C', 0), ('C', 1), ('C', 37036), ('C', 37037)]
+29 (5, 7, 11, 13, 17, 19) 4078724691 count profiles: [('A', 0), ('A', 46881835), ('B', 0), ('B', 46881835), ('C', 0), ('C', 1), ('C', 46881834), ('C', 46881835)]
+9154 inverse checks through 1025 labels
+cut.py
+6545 per part: 19635 nonzero, distinct cycle signatures
+missing modulus: mixed perfect matching verified

@@ -9,6 +9,9 @@ output = "proof.pdf"
 if "--double" in sys.argv:
     files = "double minority doubling-bound".split()
     output = "doubling.pdf"
+if "--sharing" in sys.argv:
+    files = "sharing short stack defects many families lone budget".split()
+    output = "sharing.pdf"
 src = [Path(f + ".md").read_text() for f in files]
 run(
     [

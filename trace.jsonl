@@ -11,3 +11,9 @@
 {"minute_utc":"2026-12-18T03:07Z","check":"Return to the single matching proof to ask about doubling","excerpt":"One selected new edge"}
 {"minute_utc":"2026-12-18T03:09Z","check":"Check second orientation by direct SAT","excerpt":"one edge from family 0 and A,B exact: UNSAT"}
 {"minute_utc":"2026-12-18T03:09Z","check":"Check edges independent of the recursive construction","excerpt":"18900 edges: permutations, pairs, charges and both untouched-cell maps OK"}
+{"minute_utc":"2026-12-18T03:13Z","check":"Review the old two-modulus bottleneck","excerpt":"Since they are coprime and $m=ab$, the run has value $0$ or $m$."}
+{"minute_utc":"2026-12-18T03:17Z","check":"Check the same recursive source backwards from each path","excerpt":"[12345, 12345, 12345]"}
+{"minute_utc":"2026-12-18T03:18Z","check":"Independent cut test","excerpt":"6545 per part: 19635 nonzero, distinct cycle signatures"}
+{"minute_utc":"2026-12-18T03:18Z","check":"Remove a modulus","excerpt":"missing modulus: mixed perfect matching verified"}
+{"minute_utc":"2026-12-18T03:19Z","check":"Direct walks through cyclic orders","excerpt":"284974 interval checks; short cycle of length 7 rejected"}
+{"minute_utc":"2026-12-18T03:19Z","check":"Recursive boundary checks","excerpt":"9154 inverse checks through 1025 labels"}

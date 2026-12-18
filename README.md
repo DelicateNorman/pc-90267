@@ -1,12 +1,29 @@
 # Unbounded GHZ dimension with rejection of one count reassignment
 
-[PC-90267 proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Ten-page proof](proof.pdf) · [Stronger size bound](doubling.pdf) · [Check output](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
+[PC-90267 proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Self-contained eight-page proof](sharing.pdf) · [Independent checks](sharing-checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
 
-**Proposed affirmative answer.** Given any number of labels $d$, there are $N$ paths per group and $d$ disjoint perfect matchings of triplets. Every other selection of $N$ sources leaves at least two paths empty. One count reassignment cannot turn it into an accepted event. The [three-page addendum](doubling.pdf) improves the existence bound to
+**Proposed affirmative answer.** Given any number of labels $d$, put $k=\lceil\log_2 d\rceil$. We construct $d$ edge-disjoint perfect matchings of triplets on three parts, each with $N$ paths, where
 $$
- \log_2 N\le (2\log_2 D+8)(4D-3),\qquad D=2^{\lceil\log_2 d\rceil}.
+ N\le\big(2(k+3)^3\big)^{6k+2}.
 $$
-Thus $N=d^{O(d)}$. We do not claim experimental efficiency or optimality.
+Every other selection of $N$ sources leaves at least two paths empty. A single count reassignment cannot turn it into an accepted event. The size is an existence bound for each label count, not a claim for all path counts or a practical optical resource estimate.
+
+The main proof uses many types of layers. Each supplies one divisibility test. A long run of correct layers must include every test, even with one hole and one double. The only possible mixed cases have a single edge from one family. Different sets of moving positions let us exclude these cases too.
+
+1. [Statement](sharing.md), [short cyclic orders](short.md), [synchronization](stack.md) and [one-error proof](defects.md).
+2. [Layer types](many.md), [two families](families.md), [single minority edge](lone.md), [ports and size bound](budget.md).
+
+Use Python 3.12.3 with assertions enabled, standard library only. [sharing.py](sharing.py) takes three integers: label count, zero-based label and zero-based row. It computes one source without expanding the network. The [inverse](recover.py) reconstructs its row from any of its three paths and its label. To regenerate the PDF use **python3 -B render.py --sharing** with the TeX tools below.
+
+~~~sh
+python3 -B sharing.py 37 33 12345
+python3 -B sharing_audit.py
+python3 -B cut.py
+~~~
+
+## Earlier constructions and their diagnostic examples
+
+The [ten-page proof](proof.pdf) and [three-page addendum](doubling.pdf) give weaker size bounds and use different parameters. Neither is needed to read the main proof above.
 
 The first construction adds one new matching. Two coprime divisibility tests exclude mixed selections apart from one new edge or one omitted new edge. In those two cases the cyclic orders of the synchronization ports matter.
 
@@ -18,7 +35,7 @@ The addendum doubles the number of labels instead. Two copies of the synchronize
 4. [Reusable ports and induction](induction.md), [size bound](size.md), [finite checks](checks.md).
 5. [Doubling the label set](double.md), [mixed selections](minority.md), [retaining ports and bounding size](doubling-bound.md).
 
-## Reproduction
+### Reproduction of the earlier versions
 
 Use Python 3.12.3 with assertions enabled. No extra Python packages are needed. [build.py](build.py) gives random access to the triples by label and row instead of expanding the entire network. Even small label counts can have extremely large part sizes. For a three-label sample, the general construction and the shorter diagnostic example, respectively:
 
