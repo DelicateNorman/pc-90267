@@ -1,0 +1,13 @@
+# Development export for PC-90267
+
+[62 selected tool calls and outputs](development.jsonl) from the original Codex run, 18 December 2026, 02:51:47–03:33:36 UTC. The earlier [work log](../log.md) and [minute notes](../trace.jsonl) help interpret the stages. These new records use the original tool event timestamps. They are an extract, not a complete transcript or a replay.
+
+Each line is one JSON object with the time of the call and response, the tool, the selection type, and the corresponding input and output text. Selection is by task and command, including research lookups, unsuccessful tests, 25 file creation calls with developing arguments or code, subsequent edits and checks. For batches we retain relevant command or input fragments and output excerpts. For a command that continued after the initial call, the final poll supplies the end time, remaining standard output and exit code. Shell strings inside JavaScript can retain escaped line breaks. Machine-specific arguments, identifiers, unrelated calls, conversation and other private data are excluded.
+
+* **02:51–02:57.** Source and earlier proof lookups, issue search, and two exploratory interval tests. The first tests a condition stronger than necessary; the next restricts singleton failures to adjacent endpoints. The short cycle of length nine still fails for three bits.
+* **02:57–03:04.** Building the first proof and generator. The three-label search timed out (code 124). The edit to the Boolean search and the subsequent output concern two specific branches only. The literature lookups include a rate-limited request. Search results are diagnostics, not priority evidence.
+* **03:07–03:10.** Two families, the possible $m+1$ count, and the minority-edge tests.
+* **03:13–03:20.** Rotating layer types, factor reuse, shortened orders, direct cycle tests, and a negative control omitting a modulus.
+* **03:23–03:33.** Strong ports and a common cycle, the different-size step, the arithmetic bound, and independent checks. The last output is the commit used in [#2668](https://github.com/OpenRSI-Foundation/physics-commons/issues/2668).
+
+The historical calls are records, not a notebook to execute. The file helpers named gmk and gpatch create and edit files; the empty object is the returned edit receipt. The gSat and gSat2 references supply the 24-second Python occupancy command and the CaDiCaL executable. The branch test also took that executable as its last argument. The gsharepdf helper measures page text boxes. For reproducible checks use the [documented commands](../README.md) at the submitted version; the [later explanatory supplement](../details.md) and its finite tests postdate these events.

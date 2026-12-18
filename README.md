@@ -1,5 +1,7 @@
 # Unbounded GHZ dimension with rejection of one count reassignment
 
+**For reviewers of [#2668](https://github.com/OpenRSI-Foundation/physics-commons/issues/2668):** [Expanded local arguments](details.md) · [New small checks](checks-supplement.md) · [Redacted tool activity](trace/README.md) · [Original submission](https://github.com/DelicateNorman/pc-90267/tree/e71076406fbb78cde02d30ff074e03398799db0d). The theorem and seven-page proof are unchanged.
+
 [PC-90267](https://github.com/OpenRSI-Foundation/physics-commons/issues/2601) · [Seven-page proof](eventual.pdf) · [Generator](eventual.py) · [Independent checks](eventual-checks.md) · [Outputs](check_output.txt) · [Work log](log.md) · [Timed excerpts](trace.jsonl)
 
 **Proposed affirmative answer, at every sufficiently large size.** For each $d\ge2$ and every integer $N>F(d)$ we construct $d$ edge-disjoint perfect matchings of triples on three parts with $N$ paths each. Every other selection of $N$ sources leaves at least two paths empty. One count reassignment cannot turn it into an accepted event.
